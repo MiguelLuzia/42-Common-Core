@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 10:42:21 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 10:53:47 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/22 13:06:53 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:49 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,18 @@
 
 char	*ft_strrchr(const char *s, int c)
 {
+	size_t	i;
 	char	*last;
 
 	last = NULL;
-	while (*s)
+	i = 0;
+	while (s[i])
 	{
-		if (*s == c)
-			last = (char *)s;
-		s++;
+		if (s[i] == (char)c)
+			last = (char *)&s[i];
+		i++;
 	}
-	if (c == 0 && *s == 0)
-		return ((char *)s);
+	if ((char)c == '\0')
+		return ((char *)&s[i]);
 	return (last);
 }

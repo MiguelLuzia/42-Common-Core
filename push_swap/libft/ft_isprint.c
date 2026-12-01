@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 12:20:00 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 07:59:29 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/21 16:32:16 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:09 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,8 @@
 
 int	ft_isprint(int c)
 {
-	return (32 <= c && c <= 126);
+	if (c >= 32 && c <= 126)
+		return (1);
+	else
+		return (0);
 }

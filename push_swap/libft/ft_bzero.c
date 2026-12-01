@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 08:15:08 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 08:33:07 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/21 18:12:51 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:02 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 void	ft_bzero(void *s, size_t n)
 {
-	unsigned char	*p;
 	size_t			i;
+	char			*str;
 
-	p = (unsigned char *)s;
 	i = 0;
+	str = (char *)s;
 	while (i < n)
 	{
-		p[i] = 0;
+		str[i] = 0;
 		i++;
 	}
 }

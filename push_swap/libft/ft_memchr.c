@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 10:55:29 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 11:55:36 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/22 15:40:07 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:40 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,15 @@
 
 void	*ft_memchr(const void *s, int c, size_t n)
 {
-	unsigned char	*p;
-	size_t			i;
+	const unsigned char	*src;
+	size_t				i;
 
-	p = (unsigned char *)s;
 	i = 0;
+	src = (const unsigned char *)s;
 	while (i < n)
 	{
-		if (*p == (unsigned char)c)
-			return (p);
-		p++;
+		if (src[i] == (unsigned char)c)
+			return ((void *)&src[i]);
 		i++;
 	}
 	return (NULL);

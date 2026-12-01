@@ -5,19 +5,19 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 11:30:35 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 07:47:32 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/21 17:46:02 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:34 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlen(const char *str)
+size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 
 	i = 0;
-	while (str[i])
+	while (s[i])
 		i++;
 	return (i);
 }

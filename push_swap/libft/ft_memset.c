@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 07:41:48 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 08:22:28 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/21 17:55:40 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:55 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,12 @@
 
 void	*ft_memset(void *s, int c, size_t n)
 {
-	unsigned char	*p;
-	size_t			i;
+	size_t	i;
 
-	p = (unsigned char *)s;
 	i = 0;
 	while (i < n)
 	{
-		p[i] = (unsigned char)c;
+		((unsigned char *)s)[i] = (unsigned char)c;
 		i++;
 	}
 	return (s);

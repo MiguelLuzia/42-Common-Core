@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 10:51:02 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 10:55:19 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/26 12:26:44 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:18 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,16 @@
 
 void	ft_striteri(char *s, void (*f)(unsigned int, char*))
 {
-	size_t	i;
+	unsigned int	i;
+	size_t			len;
 
+	if (!s || !f)
+		return ;
 	i = 0;
-	while (s[i])
+	len = ft_strlen(s);
+	while (i < len)
 	{
-		f((unsigned int)i, &s[i]);
+		f(i, &s[i]);
 		i++;
 	}
 }

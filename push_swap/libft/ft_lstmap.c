@@ -5,21 +5,22 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/30 07:48:28 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/30 08:21:31 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/28 11:05:11 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:28 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_list	*ft_lstmap(t_list *lst, void *(*f)(void *),
-			void (*del)(void *))
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*head;
+	t_list	*list;
 	t_list	*node;
 	void	*content;
 
-	head = NULL;
+	if (!lst || !f || !del)
+		return (NULL);
+	list = NULL;
 	while (lst)
 	{
 		content = f(lst->content);
@@ -27,11 +28,11 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *),
 		if (!node)
 		{
 			del(content);
-			ft_lstclear(&head, del);
+			ft_lstclear(&list, del);
 			return (NULL);
 		}
-		ft_lstadd_back(&head, node);
+		ft_lstadd_back(&list, node);
 		lst = lst->next;
 	}
-	return (head);
+	return (list);
 }

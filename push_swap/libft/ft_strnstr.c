@@ -5,30 +5,28 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 11:14:09 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 11:57:56 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/22 16:22:49 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:46 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strnstr(const char *s, const char *to_find, size_t len)
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
-	size_t	n;
+	size_t	j;
 
 	i = 0;
-	if (to_find[0] == 0)
-		return ((char *)s);
-	while (s[i] && (i < len))
+	if (little[0] == '\0')
+		return ((char *)big);
+	while (i < len && big[i])
 	{
-		n = 0;
-		while ((i + n < len) && s[i + n] == to_find[n])
-		{
-			n++;
-			if (!to_find[n])
-				return ((char *)(s + i));
-		}
+		j = 0;
+		while (little[j] && big[i + j] == little[j] && (i + j) < len)
+			j++;
+		if (little[j] == '\0')
+			return ((char *)(big + i));
 		i++;
 	}
 	return (NULL);

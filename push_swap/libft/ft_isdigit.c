@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 12:12:34 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 07:56:41 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/21 17:33:02 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:08 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,8 @@
 
 int	ft_isdigit(int c)
 {
-	return (('0' <= c && c <= '9'));
+	if (c >= '0' && c <= '9')
+		return (1);
+	else
+		return (0);
 }

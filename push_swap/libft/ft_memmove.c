@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 08:30:59 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 08:53:49 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/21 18:37:26 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:51 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,19 @@
 
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	unsigned char	*s;
-	unsigned char	*d;
-	size_t			i;
+	const unsigned char	*s;
+	unsigned char		*d;
 
-	s = (unsigned char *)src;
+	if (!src && !dest)
+		return (dest);
+	s = (const unsigned char *)src;
 	d = (unsigned char *)dest;
-	i = 0;
-	if (d > s)
+	if (d < s)
+		return (ft_memcpy(dest, src, n));
+	while (n > 0)
 	{
-		while (n > 0)
-		{
-			n--;
-			d[n] = s[n];
-		}
-	}
-	else
-	{
-		while (i < n)
-		{
-			d[i] = s[i];
-			i++;
-		}
+		d[n - 1] = s[n - 1];
+		n--;
 	}
 	return (dest);
 }

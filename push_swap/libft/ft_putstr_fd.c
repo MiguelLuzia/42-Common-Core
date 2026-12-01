@@ -5,18 +5,24 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 10:59:22 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 11:02:16 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/26 12:46:02 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:07 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <unistd.h>
 
-void	ft_putstr_fd(char *s, int fd)
+void	ft_putstr_fd(char *c, int fd)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (s[i])
-		ft_putchar_fd(s[i++], fd);
+	if (!c)
+		return ;
+	while (c[i])
+	{
+		write (fd, &c[i], 1);
+		i++;
+	}
 }

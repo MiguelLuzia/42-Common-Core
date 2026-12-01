@@ -5,39 +5,39 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/27 10:54:50 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/27 11:14:20 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/23 11:39:11 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:22 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-static void	ft_copy(const char *src, char *dest, size_t *i)
-{
-	size_t	j;
-
-	j = 0;
-	while (src[j])
-	{
-		dest[*i] = src[j];
-		(*i)++;
-		j++;
-	}
-}
+#include <stdlib.h>
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
+	size_t	total_len;
 	size_t	i;
-	size_t	size;
+	size_t	j;
 	char	*str;
 
-	i = 0;
-	size = ft_strlen(s1) + ft_strlen(s2);
-	str = malloc(size + 1);
+	if (!s1 || !s2)
+		return (NULL);
+	total_len = ft_strlen(s1) + ft_strlen(s2);
+	str = malloc((total_len + 1) * sizeof(char));
 	if (!str)
-		return (str);
-	ft_copy(s1, str, &i);
-	ft_copy(s2, str, &i);
-	str[i] = '\0';
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (s1[i])
+	{
+		str[i] = s1[i];
+		i++;
+	}
+	while (s2[j])
+	{
+		str[i + j] = s2[j];
+		j++;
+	}
+	str[i + j] = '\0';
 	return (str);
 }

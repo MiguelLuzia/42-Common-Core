@@ -5,16 +5,17 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 12:13:12 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 12:15:15 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/27 13:04:09 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:18 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
-void	ft_lstdelone(t_list *lst, void (*del)(void *))
+void	ft_lstdelone(t_list *lst, void (*del)(void*))
 {
-	if (!lst)
+	if (!lst || !del)
 		return ;
 	del(lst->content);
 	free(lst);

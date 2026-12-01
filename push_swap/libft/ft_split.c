@@ -5,53 +5,50 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/27 11:57:16 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/27 12:22:01 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/23 13:56:41 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:10 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
-static size_t	count_words(char const *s, char c)
+static size_t	count_wrd(char const *s, char c)
 {
+	size_t	i;
 	size_t	count;
 
 	count = 0;
-	while (*s)
+	i = 0;
+	while (s[i])
 	{
-		while (*s && *s == c)
-			s++;
-		if (*s)
+		while (s[i] && s[i] == c)
+			i++;
+		if (s[i])
 		{
 			count++;
-			while (*s && *s != c)
-				s++;
+			while (s[i] != c && s[i])
+				i++;
 		}
 	}
 	return (count);
 }
 
-static size_t	word_len(char const *s, char c)
-{
-	size_t	len;
-
-	len = 0;
-	while (s[len] && s[len] != c)
-		len++;
-	return (len);
-}
-
-static void	free_words(char **words, size_t count)
+static void	*free_all(char **array, size_t filled)
 {
 	size_t	i;
 
 	i = 0;
-	while (i < count)
-		free(words[i++]);
-	free(words);
+	while (i < filled)
+	{
+		free(array[i]);
+		i++;
+	}
+	free(array);
+	return (NULL);
 }
 
-static int	fill_words(char const *s, char c, char **words)
+static char	**fill_array(char **array, char const *s, char c)
 {
 	size_t	i;
 	size_t	j;
@@ -65,27 +62,28 @@ static int	fill_words(char const *s, char c, char **words)
 			i++;
 		if (s[i])
 		{
-			len = word_len(&s[i], c);
-			words[j] = malloc(len + 1);
-			if (!words[j])
-				return (free_words(words, j), 0);
-			ft_memcpy(words[j], &s[i], len);
-			words[j++][len] = '\0';
+			len = 0;
+			while (s[len + i] && s[len + i] != c)
+				len++;
+			array[j] = ft_substr(s, i, len);
+			if (!array[j])
+				return (free_all(array, j));
 			i += len;
+			j++;
 		}
 	}
-	words[j] = NULL;
-	return (1);
+	array[j] = NULL;
+	return (array);
 }
 
 char	**ft_split(char const *s, char c)
 {
-	char	**words;
+	char	**array;
 
-	words = malloc((count_words(s, c) + 1) * sizeof(*words));
-	if (!words)
+	if (!s)
 		return (NULL);
-	if (!fill_words(s, c, words))
+	array = ft_calloc(count_wrd(s, c) + 1, sizeof(char *));
+	if (!array)
 		return (NULL);
-	return (words);
+	return (fill_array(array, s, c));
 }

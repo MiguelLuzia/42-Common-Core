@@ -5,24 +5,29 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/22 11:27:07 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/22 11:54:55 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/22 18:52:54 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:04 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
 void	*ft_calloc(size_t nmemb, size_t size)
 {
-	size_t	ss;
-	void	*a;
+	char	*dest;
+	size_t	total;
+	size_t	max;
 
-	if (nmemb != 0 && size > SIZE_MAX / nmemb)
+	if (nmemb == 0 || size == 0)
+		return (malloc(1));
+	max = __SIZE_MAX__;
+	if (size > max / nmemb)
 		return (NULL);
-	ss = nmemb * size;
-	a = malloc(ss);
-	if (!a)
-		return (a);
-	ft_bzero(a, ss);
-	return (a);
+	total = nmemb * size;
+	dest = malloc(total);
+	if (!dest)
+		return (NULL);
+	ft_memset(dest, 0, total);
+	return (dest);
 }

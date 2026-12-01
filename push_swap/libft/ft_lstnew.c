@@ -5,21 +5,22 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 11:31:37 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 11:35:12 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/27 11:26:51 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:31 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
 t_list	*ft_lstnew(void *content)
 {
-	t_list	*new_elem;
+	t_list	*node;
 
-	new_elem = malloc(sizeof(t_list));
-	if (!new_elem)
-		return (new_elem);
-	new_elem->content = content;
-	new_elem->next = NULL;
-	return (new_elem);
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (NULL);
+	node->content = content;
+	node->next = NULL;
+	return (node);
 }

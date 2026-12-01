@@ -5,28 +5,32 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 10:34:43 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 10:50:18 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/26 12:08:44 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:41 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
 char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
-	char	*str;
-	size_t	i;
+	unsigned int	i;
+	size_t			len;
+	char			*str;
 
-	str = malloc(ft_strlen(s) + 1);
-	if (!str)
+	if (!s || !f)
 		return (NULL);
 	i = 0;
-	while (*s)
+	len = ft_strlen(s);
+	str = malloc(len + 1);
+	if (!str)
+		return (NULL);
+	while (i < len)
 	{
-		str[i] = f((unsigned int)i, *s);
-		s++;
+		str[i] = f(i, s[i]);
 		i++;
 	}
-	str[i] = 0;
+	str[i] = '\0';
 	return (str);
 }

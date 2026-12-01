@@ -5,35 +5,36 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/26 14:17:52 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/26 14:17:52 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/23 11:08:14 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:55 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <stdlib.h>
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char	*str;
-	size_t	i;
-	size_t	s_len;
+	char	*sub;
+	size_t	true_len;
 
 	if (!s)
 		return (NULL);
-	s_len = ft_strlen(s);
-	if (start >= s_len)
-		len = 0;
-	else if (len > s_len - start)
-		len = s_len - start;
-	str = malloc(len + 1);
-	if (!str)
-		return (NULL);
-	i = 0;
-	while (i < len)
+	true_len = ft_strlen(s);
+	if (true_len <= start)
 	{
-		str[i] = s[start + i];
-		i++;
+		sub = malloc(sizeof(char));
+		if (!sub)
+			return (NULL);
+		sub[0] = '\0';
+		return (sub);
 	}
-	str[i] = '\0';
-	return (str);
+	if (len > true_len - start)
+		len = true_len - start;
+	sub = malloc((len + 1) * sizeof(char));
+	if (!sub)
+		return (NULL);
+	ft_memcpy(sub, s + start, len);
+	sub[len] = '\0';
+	return (sub);
 }

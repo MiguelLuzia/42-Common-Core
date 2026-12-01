@@ -5,14 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 10:56:36 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 10:57:37 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/26 12:33:04 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:49:58 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <unistd.h>
 
 void	ft_putchar_fd(char c, int fd)
 {
-	write(fd, &c, 1);
+	write (fd, &c, 1);
 }

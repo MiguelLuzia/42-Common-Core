@@ -5,27 +5,24 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 14:43:54 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 14:43:54 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/27 13:36:17 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:48:58 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_lstclear(t_list **lst, void (*del)(void *))
+void	ft_lstclear(t_list **lst, void (*del)(void*))
 {
-	t_list	*elem;
-	t_list	*next;
+	t_list	*tmp;
 
-	if (!lst)
+	if (!lst || !del)
 		return ;
-	elem = *lst;
-	while (elem != NULL)
+	while (*lst)
 	{
-		next = elem->next;
-		del(elem->content);
-		free(elem);
-		elem = next;
+		tmp = (*lst)->next;
+		ft_lstdelone(*lst, del);
+		*lst = tmp;
 	}
 	*lst = NULL;
 }

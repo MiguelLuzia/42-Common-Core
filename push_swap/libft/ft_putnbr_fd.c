@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mitavare <mitavare@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 11:11:01 by mitavare          #+#    #+#             */
-/*   Updated: 2026/10/28 11:23:12 by mitavare         ###   ########.fr       */
+/*   Created: 2026/10/26 13:00:50 by dboryey           #+#    #+#             */
+/*   Updated: 2026/11/30 10:50:05 by mitavare         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,15 @@
 
 void	ft_putnbr_fd(int n, int fd)
 {
-	if (n == -2147483648)
-		write(fd, "-2147483648", 11);
-	else
+	long int	nbr;
+
+	nbr = n;
+	if (nbr < 0)
 	{
-		if (n < 0)
-		{
-			ft_putchar_fd('-', fd);
-			n *= -1;
-		}
-		if (n >= 0 && n <= 9)
-			ft_putchar_fd(n + '0', fd);
-		if (n > 9)
-		{
-			ft_putnbr_fd(n / 10, fd);
-			ft_putnbr_fd(n % 10, fd);
-		}
+		ft_putchar_fd('-', fd);
+		nbr *= -1;
 	}
+	if (nbr > 9)
+		ft_putnbr_fd(nbr / 10, fd);
+	ft_putchar_fd(nbr % 10 + '0', fd);
 }

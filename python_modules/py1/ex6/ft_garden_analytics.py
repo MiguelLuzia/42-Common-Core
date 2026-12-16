@@ -10,24 +10,24 @@ def ft_len(text: str) -> int:
 class Plant:
     class Statistics:
         def __init__(self) -> None:
-            self.grow_calls: int = 0
-            self.age_calls: int = 0
-            self.show_calls: int = 0
+            self.__grow_calls: int = 0
+            self.__age_calls: int = 0
+            self.__show_calls: int = 0
 
         def record_grow(self) -> None:
-            self.grow_calls += 1
+            self.__grow_calls += 1
 
         def record_age(self) -> None:
-            self.age_calls += 1
+            self.__age_calls += 1
 
         def record_show(self) -> None:
-            self.show_calls += 1
+            self.__show_calls += 1
 
         def display(self) -> None:
             print(
-                f"Stats: {self.grow_calls} grow, "
-                f"{self.age_calls} age, {self.show_calls} show"
-                )
+                f"Stats: {self.__grow_calls} grow, "
+                f"{self.__age_calls} age, {self.__show_calls} show"
+            )
 
     def __init__(self, name: str, height: float, age: int) -> None:
         self._name: str = name
@@ -96,9 +96,6 @@ class Plant:
     def anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
 
-    def display_statistics(self) -> None:
-        self.statistics.display()
-
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age: int, color: str) -> None:
@@ -109,6 +106,10 @@ class Flower(Plant):
     def bloom(self) -> None:
         self.has_bloomed = True
         # print(f"{self._name} is blooming beautifully!")
+
+    def grow(self) -> None:
+        self._height += 8
+        self.statistics.record_grow()
 
     def show(self) -> None:
         super().show()
@@ -123,14 +124,14 @@ class Tree(Plant):
     class Statistics(Plant.Statistics):
         def __init__(self) -> None:
             super().__init__()
-            self.produce_shade_calls = 0
+            self.__produce_shade_calls: int = 0
 
         def record_produce_shade(self) -> None:
-            self.produce_shade_calls += 1
+            self.__produce_shade_calls += 1
 
         def display(self) -> None:
             super().display()
-            print(f"{self.produce_shade_calls} shade")
+            print(f"{self.__produce_shade_calls} shade")
 
     def __init__(
         self,
@@ -150,7 +151,7 @@ class Tree(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f" Trunk diameter: {self.trunk_diameter}")
+        print(f" Trunk diameter: {self.trunk_diameter}cm")
 
 
 class Vegetable(Plant):
@@ -203,6 +204,10 @@ class Seed(Flower):
         self.statistics.record_age()
 
 
+def display_statistics(plant: Plant) -> None:
+    plant.statistics.display()
+
+
 if __name__ == "__main__":
     print("=== Garden statistics ===")
     print("=== Check year-old")
@@ -212,26 +217,40 @@ if __name__ == "__main__":
     print("\n=== Flower")
     rose: Flower = Flower("Rose", 15.0, 10, "red")
     rose.show()
-    print("[asking the rose to bloom]")
+    print("[statistics for Rose]")
+    display_statistics(rose)
+
+    print("[asking the rose to grow and bloom]")
+    rose.grow()
     rose.bloom()
     rose.show()
+    print("[statistics for Rose]")
+    display_statistics(rose)
 
     print("\n=== Tree")
     oak: Tree = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
+    print("[statistics for Oak]")
+    display_statistics(oak)
+
     print("[asking the oak to produce shade]")
     oak.produce_shade()
-    oak.show()
+    print("[statistics for Oak]")
+    display_statistics(oak)
 
     print("\n=== Seed")
     sunflower: Seed = Seed("Sunflower", 80.0, 45, "yellow")
     sunflower.show()
     print("[make sunflower grow, age and bloom]")
-    sunflower.bloom()
     sunflower.grow()
     sunflower.age()
+    sunflower.bloom()
     sunflower.show()
+    print("[statistics for Sunflower]")
+    display_statistics(sunflower)
 
     print("\n=== Anonymous")
     anonymous: Plant = Plant.anonymous()
     anonymous.show()
+    print("[statistics for Unknown plant]")
+    display_statistics(anonymous)

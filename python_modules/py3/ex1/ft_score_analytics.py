@@ -17,8 +17,10 @@ if __name__ == "__main__":
         j += 1
 
     if (i == 0):
-        print("No scores provided. Usage: python3 "
-              "ft_score_analytics.py <score1> <score2> ...")
+        print(
+            "No scores provided. Usage: python3 "
+            "ft_score_analytics.py <score1> <score2> ..."
+            )
     else:
         print(f"Scores processed: {scores}")
         print(f"Total players: {i}")

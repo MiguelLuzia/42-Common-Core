@@ -14,7 +14,9 @@ class Plant:
         self.age_days: int = age
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.height, 1)}cm, {self.age_days} days old")
+        print(
+            f"{self.name}: {round(self.height, 1)}cm, {self.age_days} days old"
+            )
 
     def grow(self) -> None:
         self.height += ft_len(self.name) / 5

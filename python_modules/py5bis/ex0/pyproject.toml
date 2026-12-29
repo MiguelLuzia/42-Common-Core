@@ -1,0 +1,14 @@
+[tool.poetry]
+name = "ex0"
+version = "0.1.0"
+description = "Exercise 0 dependencies"
+authors = []
+
+[tool.poetry.dependencies]
+python = ">=3.8"
+pandas = "*"
+numpy = "*"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

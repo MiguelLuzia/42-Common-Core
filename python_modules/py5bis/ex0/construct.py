@@ -20,11 +20,17 @@ if __name__ == "__main__":
         print(f"Environment Path: {sys.prefix}")
 
         print("\nSUCCESS: You are working in an isolated environment!")
-        print("Safe to install reagents without affecting the global system.\n")
+        print(
+            "Safe to install reagents without affecting "
+            "the global system.\n"
+            )
 
         paths = site.getsitepackages()
         print("Reagent installation path:")
         print(paths[0] if paths else "Could not find the package path")
+        print("\nGlobal installation path (not affected):")
+        for path in site.getsitepackages([sys.base_prefix]):
+            print(path)
     else:
         print("LABORATORY STATUS: You are working in the open\n")
 
@@ -33,6 +39,11 @@ if __name__ == "__main__":
 
         print("WARNING: You are in the global environment!")
         print("Every reagent you install here leaks into the whole system.\n")
+
+        print("Global installation path:")
+        for path in site.getsitepackages():
+            print(path)
+        print()
 
         print("To seal the laboratory, run:")
         print("python3 -m venv lab_env")
